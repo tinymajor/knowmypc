@@ -210,3 +210,11 @@ code { font-family: "Cascadia Mono", Consolas, ui-monospace, monospace; font-siz
 .whats-new b { display: block; font: 700 18px/1.25 var(--display); }
 .whats-new span { display: block; color: var(--ink-3); font-size: 15px; margin-top: 6px; }
 @media (max-width: 900px) { .whats-new { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Coming in the next version: the list, then a gallery of screens */
+.coming { padding: 0 0 96px; }
+.coming .whats-new { padding: 0 0 40px; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { font: 700 16px var(--display); color: var(--ink-2); margin-top: 10px; }
+@media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } }
