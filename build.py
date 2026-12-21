@@ -28,7 +28,7 @@ REFUND_DAYS = 14
 SELLER = "Raspinder S"
 # Dates shown on pages and in the sitemap. Change a page's date only when its
 # content changes; Google treats dates that move on every build as fake freshness.
-HOME_UPDATED = "2026-10-14"
+HOME_UPDATED = "2026-12-21"
 SUPPORT_UPDATED = "2026-10-14"
 PRIVACY_UPDATED = "2026-10-14"
 TERMS_UPDATED = "2026-10-14"
@@ -140,6 +140,25 @@ PROBLEMS = [
      "Know My PC Startup screen: startup apps with on/off switches, who made each one and how much memory it is using"),
 ]
 
+# Version 0.3 is built and in testing but not released yet, so the site says
+# "Coming in 0.3". When it ships, retitle the section and move these into NEW.
+NEXT = [
+    ("Dashboard", "Where the app opens: memory, processor, drives, graphics card and motherboard each get a live row with its own animated gauge. Click a row to open that part."),
+    ("My PC, in 3D", "A 3D tower built from your PC's real parts list, one stick per memory stick, each drive and the graphics card, each glowing with its live load. Drag to turn it, click a part to open it."),
+    ("A tab for every part", "CPU, Memory, Drives, Network and Motherboard each get their own tab: the exact model, live readings and the apps using that part the most."),
+    ("Drive brand, temperature and health", "Each SSD and hard drive by brand and model, with its temperature, health and wear, read without admin rights. Drives that don't share a temperature say \"Not available\"."),
+    ("Memory stick details", "The brand, part number and type (DDR4, DDR5) of each stick and which slot it's in, with a note when memory runs slower than it's rated for."),
+    ("Motherboard and BIOS", "The board's maker and model, plus the BIOS version, who made it and how old it is."),
+    ("Optimize", "Suggestions worked out from your parts and the last week of use, like turning on the memory profile, a drive wearing out or an old BIOS. Each shows the evidence and the fix."),
+]
+
+NEXT_SHOTS = [
+    ("dashboard", "Dashboard", "Know My PC Dashboard: live rows for memory, processor, drives and graphics card, each with animated gauges"),
+    ("mypc", "My PC", "Know My PC's My PC screen: a 3D PC tower with the processor cooler, graphics card and memory glowing by load"),
+    ("drives", "Drives", "Know My PC's Drives tab: a Samsung SSD marked Healthy at 34°C, with its wear and response time"),
+    ("memory", "Memory", "Know My PC's Memory tab: memory in use and each slot with its Kingston stick, speed and model"),
+]
+
 NEW = [
     ("Free up space", "New in 0.2.1: pick what to clear (temporary files, crash dumps, browser caches, the Recycle Bin, old Windows Update downloads) and see how much you'll get back before anything is removed."),
     ("Updates itself", "When a new version is ready, you'll see a notice. One click installs it, and every update is signed so only real Know My PC releases install."),
@@ -171,6 +190,14 @@ FAQ = [
      "Yes. Each license works on 2 PCs. To move it, open Settings → License → Move to another PC, then activate the key on the new one."),
     ("What if it doesn't help?",
      f"Email us within {REFUND_DAYS} days of buying lifetime, or of your first monthly payment, and we'll refund you."),
+    ("Does it need admin rights?",
+     "No. It installs for your Windows user, and everything it reads works without admin rights, including the drive temperatures coming in version 0.3. Windows asks for permission only for a few fixes that touch the whole PC, like clearing Windows' own temp files and old Windows Update downloads, or turning off a startup app that's set for all users."),
+    ("Which temperatures can it show?",
+     "NVIDIA graphics cards today, and from version 0.3 your drives too (most SSDs and many hard drives). Drive temperatures come from the drive's own sensor, the same reading Windows shows in Settings, and are colored against the drive's own warning level. A drive that doesn't share its temperature, which is common for USB drives and older hard drives, says <b>Not available</b>."),
+    ("Why does the CPU temperature say n/a?",
+     "Windows doesn't give apps a CPU temperature. Tools that show one install a low-level driver to read the chip directly, and Know My PC doesn't install drivers on your PC. You still see how busy each core is, the clock speed, and whether the processor is being slowed by heat or power settings, which is what actually makes a PC feel slow."),
+    ("What's coming in version 0.3?",
+     "A Dashboard, a 3D view of your PC, a tab for each part (CPU, Memory, Drives, Network and Motherboard), drive brand, temperature and health, memory stick details, BIOS details and Optimize suggestions. It's in testing now and will be a free update with both plans."),
     ("Is there a Mac version?",
      "No. Know My PC is built for Windows. On a Mac, iKnowMyMac does a similar job."),
 ]
@@ -189,6 +216,8 @@ def home():
     </section>""" for i, (q, img, h, p, bullets, alt) in enumerate(PROBLEMS))
 
     new_items = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in NEW)
+    next_items = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in NEXT)
+    next_shots = "".join(f'<figure><div class="shot"><img src="/img/{img}.webp" alt="{alt}" width="1920" height="1200" loading="lazy" decoding="async"></div><figcaption>{cap}</figcaption></figure>' for img, cap, alt in NEXT_SHOTS)
     guide_items = "".join(f'<li><a href="{url_for("fix/" + g["slug"])}"><b>{g["h1"]}</b><span>{g["summary"]}</span></a></li>' for g in GUIDES)
     faq = "".join(f"<details><summary><h3>{q}</h3></summary><p>{a}</p></details>" for q, a in FAQ)
 
@@ -242,6 +271,14 @@ def home():
 <main id="main">
   <div class="wrap problems" id="features">{problems}
   </div>
+
+  <section class="wrap coming" id="next" aria-labelledby="next-h">
+    <div class="whats-new">
+      <div><h2 id="next-h">Coming in version 0.3</h2><p>Know My PC learns your PC's parts: what's inside, how hard each part is working and how hot it runs. It's in testing now and will be a free update.</p></div>
+      <ul>{next_items}</ul>
+    </div>
+    <div class="gallery">{next_shots}</div>
+  </section>
 
   <section class="wrap whats-new" id="new" aria-labelledby="new-h">
     <div><h2 id="new-h">New in version 0.2</h2><p>Know My PC keeps getting better, and updates are free.</p></div>
